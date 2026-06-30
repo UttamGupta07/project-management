@@ -6,7 +6,7 @@ import Login from './components/Login'
 import Singup from './components/Singup'
 import Student from './components/Student'
 import Teacher from './components/Teacher'
-import About from './components/about'
+import About from './components/About'
 import Contact from './components/Contact'
 
 function App() {
