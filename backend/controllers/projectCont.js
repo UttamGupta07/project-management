@@ -89,5 +89,17 @@ const stProject=async(req,res)=>{
     res.status(400).json(err);
   }
 }
+const teacherProject=async(req,res)=>{
+  const {id}=req.params;
+  try{
+    const projects=await Project.find({teacherId:id});
+    res.json({
+      msg:"data fetched",
+      projects
+    });
+  }catch(err){
+    res.status(400).json(err)
+  }
+}
 
-module.exports={addProject,reject,approve,stProject}
+module.exports={addProject,reject,approve,stProject,teacherProject}

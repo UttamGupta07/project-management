@@ -29,7 +29,7 @@ const Student = () => {
    toast.success("Logged out successfully!");
  
    setTimeout(() => {
-     navigate("/login");
+     navigate("/");
    }, 1000);
  };
 
@@ -73,7 +73,7 @@ const fetchProjects = async () => {
       console.log(err);
     }
   };
-
+ 
   // Add Project
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -94,7 +94,7 @@ const fetchProjects = async () => {
         }
       );
 
-      alert("Project Added Successfully!");
+      toast.success("Project added successfully!")
 
       setProject("");
       setDescription("");
@@ -106,6 +106,9 @@ const fetchProjects = async () => {
       alert("Failed to add project");
     }
   };
+   useEffect(()=>{
+    fetchProjects()
+  },[handleSubmit])
 
   useEffect(() => {
     fetchProjects();
@@ -243,6 +246,7 @@ const fetchProjects = async () => {
         </form>
       </div>
     </div>
+    <ToastContainer></ToastContainer>
   </div>
 );
 };
